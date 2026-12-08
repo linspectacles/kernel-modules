@@ -9,16 +9,16 @@ Current release: **1.0.7**
 Repository: <https://github.com/linspectacles/kernel-modules>
 
 <p align="center">
-  <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/kernel-modules.png">
+  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/applets/kernel-modules.png">
     <img
-      src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/linspectacles/kernel-modules.png"
+      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/applets/kernel-modules.png"
       alt="Kernel Modules screenshot"
       width="900"
     >
   </a>
 </p>
 
-## What Kernel Modules is
+## Overview
 
 Kernel Modules answers a focused question: **which modules are loaded, what metadata and relationships do they report, and what runtime state is exposed for the selected module?**
 
@@ -41,13 +41,13 @@ The applet reports information available from its documented Linux sources. Data
 - `/proc/kallsyms` for explicit selected-module symbol lookup.
 - `/proc/sys/kernel/tainted`.
 
-The applet uses those sources according to the acquisition paths implemented in this release. Optional tools or privileged helpers only affect the views/actions that explicitly use them; they are not treated as silent substitutes for unrelated sources.
+`modinfo`, sysfs and the explicit selected-module symbol lookup provide distinct metadata; they are not substitutes for the loaded-module inventory.
 
 ## Interface
 
 Kernel Modules follows the LinSpectacles inventory + **Metadata Details** pattern where applicable: an acquired inventory remains separate from the details for the selected record, and search/filter controls operate on the data the applet has actually collected.
 
-The applet's **Options** surface provides the presentation/source/about controls implemented by this release, together with export controls where present in the source. Applet-specific actions remain explicit rather than being folded into background collection.
+**Options** provides **Appearance**, **Sources**, **Export**, and **About**.
 
 ## Read-only and scope boundaries
 
@@ -62,6 +62,8 @@ Kernel Modules inventories loaded runtime modules, not every component built int
 | Refresh | `Shift+F5` |
 | Symbols | `F4` |
 | Options | `Ctrl+/` |
+| All categories | `Ctrl+A` |
+| Select category 1–7, where present | `Ctrl+1`–`Ctrl+7` |
 
 ## Running from source
 
@@ -72,16 +74,14 @@ The supplied source is directly runnable on Linux. The Python-side requirements 
 
 Create a local virtual environment if you do not already have the required Python packages in the environment you want to use:
 
+The standalone launcher imports the `linspectacles_kernel_modules` package. If your extracted source folder has a different name (for example, `kernel-modules-main` after downloading from GitHub), rename it to `linspectacles_kernel_modules` first. Run the following commands from its parent directory:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install PyQt6
 python3 linspectacles_kernel_modules/standalone.py
 ```
-
-Linux commands, procfs/sysfs interfaces, system services, or optional helpers mentioned in **Data sources and acquisition** are applet-specific runtime inputs. Data that is unavailable, restricted, or not reported by those sources remains explicitly unavailable rather than being inferred.
-
-No RPM installation instructions are included in this README.
 
 ## LinSpectacles Hub
 
@@ -101,13 +101,13 @@ The applet source is contained in:
 linspectacles_kernel_modules/
 ├── __init__.py
 ├── applet.json
-├── standalone.py
-├── README.md
 ├── LICENSE
+├── README.md
+├── standalone.py
 └── kernel_modules/
     ├── __init__.py
-    ├── applet.py
     ├── _support.py
+    ├── applet.py
     └── icon.png
 ```
 
@@ -115,11 +115,9 @@ linspectacles_kernel_modules/
 
 ## Configuration
 
-Presentation and inspection preferences are persisted only through the settings mechanisms already implemented by the applet. Persisted UI state does not grant the applet permission to modify the inspected Linux subsystem.
+The applet saves Metadata Details layout and Metadata Details visibility.
 
-## Scope
-
-Kernel Modules is intentionally specialist. Related Linux information that belongs to another LinSpectacles subsystem remains outside this applet rather than being inferred or duplicated here.
+Persisted UI state does not grant the applet permission to modify the inspected Linux subsystem.
 
 ## License
 
@@ -129,6 +127,7 @@ GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
 
 - LinSpectacles organisation: <https://github.com/linspectacles/>
 - LinSpectacles Hub: <https://github.com/linspectacles/linspectacles-hub>
+- LinSpectacles Fedora COPR: <https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/>
 - Repository: <https://github.com/linspectacles/kernel-modules>
 - Issues: <https://github.com/linspectacles/kernel-modules/issues>
 
